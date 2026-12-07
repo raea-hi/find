@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선원의 서약 - 개인정보 수집 및 이용 동의</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --parchment-light: #f4e4bc;
+            --parchment-mid: #e6cfa1;
+            --parchment-dark: #c9a769;
+            --ink-primary: #2b180a;
+            --ink-secondary: #5c3a21;
+            --crimson-x: #a81c1c;
+            --gold-accent: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Gowun Batang', serif;
+            background-color: #1c130d;
+            background-image: radial-gradient(circle at center, #2d1f15 0%, #120b07 100%);
+            color: var(--ink-primary);
+            line-height: 1.65;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .parchment-card {
+            width: 100%;
+            max-width: 680px;
+            background: radial-gradient(ellipse at center, var(--parchment-light) 0%, var(--parchment-mid) 75%, var(--parchment-dark) 100%);
+            border-radius: 12px;
+            box-shadow:
+                inset 0 0 55px rgba(74, 46, 22, 0.6),
+                inset 0 0 14px rgba(43, 24, 10, 0.8),
+                0 15px 35px rgba(0, 0, 0, 0.85);
+            border: 3px solid #6e4726;
+            padding: 32px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parchment-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 0.88rem;
+            letter-spacing: 3px;
+            color: var(--ink-secondary);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-family: 'Gowun Batang', serif;
+            font-weight: 400;
+            font-size: clamp(1.7rem, 5vw, 2.4rem);
+            color: var(--ink-primary);
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.4);
+        }
+
+        .intro-desc {
+            font-size: 0.96rem;
+            color: var(--ink-secondary);
+            max-width: 540px;
+            margin: 0 auto 24px auto;
+        }
+
+        .consent-box {
+            background: rgba(255, 248, 231, 0.65);
+            border: 2px solid var(--ink-secondary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: left;
+            box-shadow: inset 0 0 15px rgba(74, 46, 22, 0.15);
+        }
+
+        .consent-box h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--crimson-x);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--ink-secondary);
+        }
+
+        .consent-terms {
+            background: rgba(244, 228, 188, 0.6);
+            border: 1px solid rgba(92, 58, 33, 0.4);
+            border-radius: 6px;
+            padding: 14px 16px;
+            font-size: 0.92rem;
+            color: var(--ink-primary);
+            margin-bottom: 16px;
+        }
+
+        .consent-terms p + p {
+            margin-top: 8px;
+        }
+
+        .consent-check-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--ink-primary);
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: rgba(212, 175, 55, 0.18);
+            border: 1.5px solid var(--ink-secondary);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            user-select: none;
+        }
+
+        .consent-check-label:hover {
+            background: rgba(212, 175, 55, 0.3);
+        }
+
+        .consent-check-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--crimson-x);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 버튼 모양 링크 스타일 */
+        .next-btn {
+            display: inline-block;
+            text-decoration: none;
+            font-family: 'Gowun Batang', serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: 2px solid var(--ink-primary);
+            background-color: var(--ink-primary);
+            color: var(--parchment-light);
+            cursor: pointer;
+            box-shadow: 0 4px 0 #000;
+            transition: all 0.15s ease;
+        }
+
+        .next-btn:hover:not(.disabled) {
+            background-color: #3d2310;
+        }
+
+        /* 체크 전 비활성화 상태 */
+        .next-btn.disabled {
+            background-color: #8c7865;
+            border-color: #6b5a4b;
+            color: #d6c7b2;
+            cursor: not-allowed;
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        .helper-notice {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--crimson-x);
+            min-height: 22px;
+            font-weight: 700;
+        }
+
+        footer {
+            margin-top: 24px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(92, 58, 33, 0.35);
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <main class="parchment-card">
+        <div class="content-wrapper">
+            <div class="subtitle">Maehol high school · 상품 수령 절차</div>
+            <h1>개인정보 수집 및 이용 동의</h1>
+            <p class="intro-desc">
+                다음 단계로 이동하기 전에 아래 개인정보 수집·이용 안내를 확인하고 동의해 주세요.
+            </p>
+
+            <section class="consent-box">
+                <h2>📜 [필수] 개인정보 수집 및 이용 안내</h2>
+                <div class="consent-terms">
+                    <p><strong>1. 수집 및 이용 목적:</strong> 보물찾기 미션에 대한 상품 수령 및 중복 확인 목적</p>
+                    <p><strong>2. 수집하는 항목:</strong> 학년,반,이름 및 미션 난이도,수령된 상품 목록</p>
+                    <p><strong>3. 보유 및 이용 기간:</strong> 보물찾기 행사 기간 동안만 보관됩니다.</p>
+                    <p><strong>4. 동의 거부 권리 안내:</strong> 동의를 거부할 권리가 있으나, 미동의 시 상품 수령이 불가합니다.</p>
+                </div>
+
+                <label class="consent-check-label" for="agreeCheckbox">
+                    <input type="checkbox" id="agreeCheckbox">
+                    <span>위 내용을 확인하였으며, 개인정보 수집·이용에 동의합니다. (필수)</span>
+                </label>
+            </section>
+
+            <!-- ▼ 아래 href="page2.html" 부분을 왼쪽 목록에 만든 두 번째 페이지의 파일 이름으로 바꿔주세요! -->
+            <a href="page2.html" class="next-btn disabled" id="nextPageBtn">
+                위 글을 모두 읽었으며, 동의합니다
+            </a>
+
+            <p class="helper-notice" id="statusMessage">
+                ※ 위 필수 항목에 체크해야 버튼이 활성화됩니다.
+            </p>
+
+            <footer>
+                <p> 상품 수령을 위한 필수 동의 절차입니다.</p>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const agreeCheckbox = document.getElementById('agreeCheckbox');
+            const nextPageBtn = document.getElementById('nextPageBtn');
+            const statusMessage = document.getElementById('statusMessage');
+
+            agreeCheckbox.addEventListener('change', () => {
+                if (agreeCheckbox.checked) {
+                    nextPageBtn.classList.remove('disabled');
+                    statusMessage.textContent = '동의가 완료되었습니다. 버튼을 눌러 다음 페이지로 이동하세요.';
+                    statusMessage.style.color = '#2b180a';
+                } else {
+                    nextPageBtn.classList.add('disabled');
+                    statusMessage.textContent = '※ 위 필수 항목에 체크해야 버튼이 활성화됩니다.';
+                    statusMessage.style.color = '#a81c1c';
+                }
+            });
+        });
+    </script>
+</body></html>
